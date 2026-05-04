@@ -1,0 +1,20 @@
+{
+  "40": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png",
+      "upload": "image"
+    }
+  },
+  "67": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 0,
+      "steps": 24
+    }
+  },
+  "87": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {}
+  }
+}

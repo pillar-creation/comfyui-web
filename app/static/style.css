@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  background: #111827;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 860px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input,
+button {
+  padding: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: #93c5fd;
+}
+
+.error {
+  color: #fca5a5;
+}
+
+.progress-block {
+  margin-top: 8px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+progress {
+  flex: 1;
+  height: 14px;
+}
+
+.progress-pct {
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-msg {
+  margin: 6px 0 0;
+  color: #d1d5db;
+  font-size: 0.95rem;
+}

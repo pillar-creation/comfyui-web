@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ComfyUI Image to Video (mv)</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>ComfyUI Image to Video (mv)</h1>
+      <p>上传一张图片，生成视频。</p>
+      <form class="card" action="/jobs" method="post" enctype="multipart/form-data">
+        <label>图片文件 (png/jpeg/webp)</label>
+        <input type="file" name="image" accept="image/png,image/jpeg,image/webp" required />
+
+        <label>Steps (1-80)</label>
+        <input type="number" name="steps" value="24" min="1" max="80" required />
+
+        <label>Seed (>=0)</label>
+        <input type="number" name="seed" value="0" min="0" required />
+
+        <small>最大上传大小: {{ max_upload_mb }} MB</small>
+        <button type="submit">开始生成</button>
+      </form>
+    </main>
+  </body>
+</html>

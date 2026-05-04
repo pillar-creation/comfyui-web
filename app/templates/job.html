@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>任务 {{ job.job_id }}</title>
+    {% if job.status in ["queued", "running"] %}
+    <meta http-equiv="refresh" content="1" />
+    {% endif %}
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>任务状态</h1>
+      <div class="card">
+        <p><b>Job ID:</b> {{ job.job_id }}</p>
+        <p><b>状态:</b> {{ job.status }}</p>
+        <p><b>输入:</b> {{ job.input_name }}</p>
+        <p><b>参数:</b> steps={{ job.params.steps }}, seed={{ job.params.seed }}</p>
+        {% if job.prompt_id %}
+        <p><b>Prompt ID:</b> {{ job.prompt_id }}</p>
+        {% endif %}
+        {% if job.status == "queued" %}
+        <p class="progress-msg">排队中…</p>
+        {% elif job.status == "running" %}
+        <div class="progress-block">
+          {% if job.progress_percent is not none %}
+          <div class="progress-row">
+            <progress max="100" value="{{ job.progress_percent }}"></progress>
+            <span class="progress-pct">{{ job.progress_percent }}%</span>
+          </div>
+          {% else %}
+          <p class="progress-msg">运行中，等待 ComfyUI 上报进度…</p>
+          {% endif %}
+          {% if job.progress_message %}
+          <p class="progress-msg">{{ job.progress_message }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% if job.status == "failed" %}
+        <p class="error"><b>失败原因:</b> {{ job.error }}</p>
+        {% endif %}
+        {% if job.status == "success" and job.result_relpath %}
+        <video controls width="640" src="/files/{{ job.result_relpath }}"></video>
+        <p><a href="/download/{{ job.job_id }}">下载视频</a></p>
+        {% endif %}
+      </div>
+      <p><a href="/">返回首页</a></p>
+    </main>
+  </body>
+</html>
