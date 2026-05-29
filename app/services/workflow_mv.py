@@ -169,6 +169,11 @@ def load_workflow_template(path: Path) -> dict[str, Any]:
     return payload
 
 
+def _sampler_uses_fixed_step_range(inputs: dict[str, Any]) -> bool:
+    """KSamplerAdvanced high/low noise split: total `steps` must stay in sync with start/end indices."""
+    return "start_at_step" in inputs and "end_at_step" in inputs
+
+
 def build_mv_workflow(
     template: dict[str, Any],
     *,
@@ -182,7 +187,7 @@ def build_mv_workflow(
     try:
         payload[input_node_id]["inputs"]["image"] = image_filename
         sampler_inputs = payload[sampler_node_id]["inputs"]
-        if "steps" in sampler_inputs:
+        if "steps" in sampler_inputs and not _sampler_uses_fixed_step_range(sampler_inputs):
             sampler_inputs["steps"] = steps
         if "seed" in sampler_inputs:
             sampler_inputs["seed"] = seed
@@ -192,7 +197,7 @@ def build_mv_workflow(
         for optional_sampler_id in ("85", "86"):
             if optional_sampler_id in payload and optional_sampler_id != sampler_node_id:
                 optional_inputs = payload[optional_sampler_id].get("inputs", {})
-                if "steps" in optional_inputs:
+                if "steps" in optional_inputs and not _sampler_uses_fixed_step_range(optional_inputs):
                     optional_inputs["steps"] = steps
                 if "noise_seed" in optional_inputs:
                     optional_inputs["noise_seed"] = seed

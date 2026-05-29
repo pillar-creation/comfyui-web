@@ -26,6 +26,8 @@ class JobRecord:
     finished_at: datetime | None = None
     progress_percent: int | None = None
     progress_message: str = ""
+    progress_node_total: int | None = None
+    progress_node_index: int = 0
 
 
 @dataclass
@@ -61,3 +63,22 @@ class JobStore:
                 setattr(job, key, value)
             job.updated_at = utc_now()
             return job
+
+    def bump_executing_node(self, job_id: str, node: Any | None) -> None:
+        """ComfyUI WebSocket `executing`: node set when a node starts, None when finishing outputs."""
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if not job:
+                return
+            total = job.progress_node_total
+            if node is None:
+                job.progress_message = "写入结果…"
+                if total and total > 0:
+                    job.progress_node_index = total
+            else:
+                job.progress_node_index += 1
+                if total and total > 0:
+                    job.progress_message = ""
+                else:
+                    job.progress_message = f"执行节点 {node}…"
+            job.updated_at = utc_now()

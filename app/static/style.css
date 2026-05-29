@@ -63,3 +63,10 @@ progress {
   color: #d1d5db;
   font-size: 0.95rem;
 }
+
+.form-hint {
+  display: block;
+  opacity: 0.85;
+  font-size: 0.85rem;
+  margin-top: -2px;
+}

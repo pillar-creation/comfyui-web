@@ -24,16 +24,22 @@
         <p class="progress-msg">排队中…</p>
         {% elif job.status == "running" %}
         <div class="progress-block">
-          {% if job.progress_percent is not none %}
+          {% if job.progress_node_total %}
+          {% set bar_val = [job.progress_node_index, job.progress_node_total] | min %}
           <div class="progress-row">
-            <progress max="100" value="{{ job.progress_percent }}"></progress>
-            <span class="progress-pct">{{ job.progress_percent }}%</span>
+            <progress max="{{ job.progress_node_total }}" value="{{ bar_val }}"></progress>
+            <span class="progress-pct">{{ job.progress_node_index }} / {{ job.progress_node_total }}</span>
           </div>
+          {% if job.progress_node_index == 0 %}
+          <p class="progress-msg">共 {{ job.progress_node_total }} 个节点，等待 ComfyUI 开始执行…</p>
           {% else %}
-          <p class="progress-msg">运行中，等待 ComfyUI 上报进度…</p>
+          <p class="progress-msg">第 {{ job.progress_node_index }} / {{ job.progress_node_total }} 个节点</p>
           {% endif %}
           {% if job.progress_message %}
           <p class="progress-msg">{{ job.progress_message }}</p>
+          {% endif %}
+          {% else %}
+          <p class="progress-msg">运行中…{% if job.progress_message %} {{ job.progress_message }}{% endif %}</p>
           {% endif %}
         </div>
         {% endif %}

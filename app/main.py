@@ -56,6 +56,8 @@ async def _run_job(job: JobRecord, image_filename: str, steps: int, seed: int) -
         status="running",
         progress_percent=None,
         progress_message="准备连接 ComfyUI…",
+        progress_node_total=None,
+        progress_node_index=0,
     )
     try:
         template = load_workflow_template(settings.comfy_workflow_template)
@@ -84,13 +86,14 @@ async def _run_job(job: JobRecord, image_filename: str, steps: int, seed: int) -
             job_store.update(
                 job.job_id,
                 progress_message="已连接，提交任务…",
-                progress_percent=0,
+                progress_node_total=len(workflow),
+                progress_node_index=0,
             )
             prompt_id = await client.submit_prompt(workflow, client_id=client_id)
             job_store.update(
                 job.job_id,
                 prompt_id=prompt_id,
-                progress_message="排队 / 执行中…",
+                progress_message="",
             )
 
             msg_queue: asyncio.Queue[str] = asyncio.Queue()
